@@ -1,4 +1,5 @@
 """A tiny pixel canvas that writes SVG. One logical pixel is one unit; nothing is drawn off the grid."""
+import unicodedata
 
 # Classic 5x7 bitmap font, one byte per column, bit 0 on top, starting at the space character.
 _FONT = """
@@ -24,6 +25,7 @@ _TAILS = {
 
 
 def glyph(ch):
+    ch = unicodedata.normalize("NFKD", ch)[0]  # there are no accents in the font
     if ch in _TAILS:
         return _TAILS[ch]
     code = ord(ch) - 32

@@ -1,4 +1,5 @@
-<!-- Written by src/build.py. The words are in data/README.md.tpl and the projects in data/profile.json. -->
+<!-- Written by src/build.py. The words are in data/README.md.tpl and the projects in data/profile.json.
+Icons: bridge, journey, chest, puzzle, phone, chat, heart, chart, book, compass, anchor, pickaxe, terminal, camera. -->
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/sea-dark.svg"><img alt="A dolphin swims under a small boat. &lt;luiz&gt; I build mobile apps in Flutter + Swift &lt;luiz&gt; and tools that show why they break" src="./assets/sea-light.svg" width="840"></picture>
 

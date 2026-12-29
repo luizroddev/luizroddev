@@ -6,9 +6,9 @@ and the sea has to look wet, so it says more than which things are blue. None le
 """
 INK = """ink back skin belly foam glint bubble kelp kelp2 fish fry stone sand shore grass wood chestline name heart level
 xp xpframe star moon sun cloudline dirtdot edge leaf trunk creeper
-bridgebg mapbg chestbg zipbg route start zipdot fold""".split()
+bridgebg mapbg tile zipbg route start zipdot fold""".split()
 PAPER = """paper halo eye fisheye fryeye water0 water1 water2 rock plank chest shine tick crater cloud dirt leafgap bark
-face bridge bridgewater map lid zip""".split()
+face bridge bridgewater map cut zip""".split()
 
 
 def palette(ink, paper, **colours):

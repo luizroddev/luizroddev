@@ -1,4 +1,5 @@
-<!-- Written by src/build.py. The words are in data/README.md.tpl and the projects in data/profile.json. -->
+<!-- Written by src/build.py. The words are in data/README.md.tpl and the projects in data/profile.json.
+Icons: {{icons}}. -->
 
 {{sea}}
 

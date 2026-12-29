@@ -9,14 +9,15 @@ from html import escape
 from pathlib import Path
 
 import world
-from icons import icon
+from icons import ICONS, READY, icon
 from palette import DARK, LIGHT
 from pixel import svg
-from titles import columns, word, words
+from sea import freight
+from titles import CARD, card, columns, heading, stars, word, words
 
 ROOT = Path(__file__).resolve().parent.parent
 LOGIN = "luizroddev"
-BIG = 4  # projects with an icon and a drawn title; the ones after them get a line of text
+BIG, BIG_MERGED = 4, 3  # how many get a line of their own; the ones after them become cards
 KNOWN = 100  # stars a repository needs for a pull request merged there to be listed
 DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
 QUERY = """query($login:String!,$merged:String!){
@@ -45,7 +46,8 @@ def refresh():
         "private": counts["restrictedContributionsCount"],
         "busiest_day": DAYS[by_day.index(max(by_day))],
         "weeks": [sum(d["contributionCount"] for d in w) for w in weeks],
-        "merged": [{"repo": n["repository"]["nameWithOwner"], "title": n["title"], "url": n["url"]} for n in pulls],
+        "merged": [{"repo": n["repository"]["nameWithOwner"], "stars": n["repository"]["stargazerCount"],
+                    "title": n["title"], "url": n["url"]} for n in pulls],
     }
 
 
@@ -58,34 +60,87 @@ def picture(name, draw, alt, size='width="840"'):
     )
 
 
+def slug(name):
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+
+
+def plain(title):
+    """Keeps a List<String> from being read as HTML. Between backticks it is safe already."""
+    return re.sub("`[^`]+`|<", lambda m: "&lt;" if m[0] == "<" else m[0], title)
+
+
+def link(url, inside):
+    return f'<a href="{escape(url, quote=True)}">{inside}</a>'
+
+
+def lettering(name, title):
+    out, start = "", 0
+    for n, text in enumerate(words(title), 1):
+        wide = len(columns(text))
+        out += picture(f"title-{name}-{n}", lambda t, alt: word(t, text, start, alt), text, f'width="{wide * 3}"')
+        start += wide
+    return out
+
+
+def sign(file, text):
+    wide = heading(DARK, text, "")[2] * 3
+    return picture(file, lambda t, alt: heading(t, text, alt), text, f'width="{wide}"')
+
+
+def line(file, draw, name, title, url, about, after=""):
+    """A picture on the left, the name in large letters and a text that can be selected and clicked."""
+    left = picture(file, draw, "", 'align="left" width="72"')
+    return f'{link(url, left + lettering(name, title) + after)}<br>\n{about}\n<br clear="left">'
+
+
+def cards(entries):
+    """entries: file name, how to draw the 24 x 24 picture, title, address and what a screen reader says."""
+    return "\n".join(
+        link(url, picture(f"card-{name}", lambda t, alt: card(t, draw(t, ""), title, alt), alt, f'width="{CARD * 3}"'))
+        for name, draw, title, url, alt in entries)
+
+
 def merged(pulls):
-    """One line per repository, the most starred first, with the newest pull request and how many more there are."""
+    """One boat per repository, the most starred first, with one crate per pull request."""
     repos = {}
     for pull in pulls:
         repos.setdefault(pull["repo"], []).append(pull)
-    lines = []
-    for repo, (newest, *others) in list(repos.items())[:6]:
-        line = f"- [{escape(newest['title'])}]({newest['url']}) in {repo}"
-        if others:
-            line += f", [and {len(others)} more](https://github.com/{repo}/pulls?q=is%3Amerged+author%3A{LOGIN})"
-        lines.append(line)
-    return "Merged in other people's projects:\n\n" + "\n".join(lines) + "\n\n" if lines else ""
+    if not repos:
+        return ""
+    out, small = [sign("merged", "Merged upstream")], []
+    for repo, mine in repos.items():
+        name, title = slug(repo), repo.split("/")[1]
+        everything = f"https://github.com/{repo}/pulls?q=is%3Apr+is%3Amerged+author%3A{LOGIN}"
+        boat = lambda t, alt, crates=len(mine): freight(t, crates, alt)
+        if len(out) <= BIG_MERGED:
+            about = [f"[{plain(p['title'])}]({p['url']})" for p in mine[:2]]
+            if mine[2:]:
+                about[-1] += f" [and {len(mine) - 2} more]({everything})"
+            count = mine[0]["stars"]
+            wide = stars(DARK, count, "")[2] * 3
+            fame = picture(f"stars-{name}", lambda t, alt: stars(t, count, alt), f" ({count:,} stars)", f'width="{wide}"')
+            out.append(line(f"boat-{name}", boat, name, title, everything, "<br>\n".join(about), fame))
+        else:
+            small.append((name, boat, title, everything, f"{repo}: {len(mine)} merged"))
+    if small:
+        out.append(cards(small[:6]))
+    out.append("<sub>One crate for each pull request they merged.</sub>")
+    out.append(sign("mine", "My own"))
+    return "\n\n".join(out) + "\n\n"
 
 
 def projects(entries):
-    out = []
-    for p in entries[:BIG]:
-        name, start = p.get("icon", "chest"), 0
-        slug = re.sub(r"[^a-z0-9]+", "-", p["title"].lower()).strip("-")
-        link = picture(f"icon-{name}", lambda t, alt: icon(t, name, alt), "", 'align="left" width="72"')
-        for n, text in enumerate(words(p["title"]), 1):
-            wide = len(columns(text))
-            link += picture(f"title-{slug}-{n}", lambda t, alt: word(t, text, start, alt), text, f'width="{wide * 3}"')
-            start += wide
-        out.append(f'<a href="{escape(p["url"], quote=True)}">{link}</a><br>\n{p["about"]}\n<br clear="left">')
-    if entries[BIG:]:
-        out.append("Also mine:\n\n" + "\n".join(f"- [{p['title']}]({p['url']}): {p['about']}" for p in entries[BIG:]))
-    return "\n\n".join(out)
+    out, small = [], []
+    for p in entries:
+        name, tile = slug(p["title"]), p.get("icon", "chest")
+        if tile not in ICONS | READY:
+            sys.exit(f"data/profile.json: there is no icon called {tile}. There are {', '.join(ICONS | READY)}.")
+        draw = lambda t, alt, tile=tile: icon(t, tile, alt)
+        if len(out) < BIG:
+            out.append(line(f"icon-{tile}", draw, name, p["title"], p["url"], p["about"]))
+        else:
+            small.append((name, draw, p["title"], p["url"], f"{p['title']}: {p['about']}"))
+    return "\n\n".join(out + ([cards(small)] if small else []))
 
 
 def main():
@@ -110,6 +165,7 @@ def main():
                         f"one column per week. The highest week has {max(stats['weeks']):,}."),
         "merged": merged(stats["merged"]),
         "projects": projects(profile["projects"]),
+        "icons": ", ".join(ICONS | READY),
         "block": str(world.block_size(stats["weeks"])),
         "private": f"{stats['private'] / max(stats['total'], 1):.0%}",
         "busiest_day": stats["busiest_day"],

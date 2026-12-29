@@ -156,10 +156,10 @@ CSS = (
 )
 
 
-def waves(theme, y):
+def waves(theme, y, w=W):
     """The surface. It hides whatever is just below it, so that a boat sits in the water."""
-    c = Canvas(W + 8, y + 8)
-    for x in range(W + 8):
+    c = Canvas(w + 8, y + 8)
+    for x in range(w + 8):
         top = y + WAVE[x % 8]
         c.rect(x, top, 1, y + 6 - top, "water0")
         c.dot(x, top, "foam")
@@ -215,6 +215,50 @@ def boat(theme, x, water, cargo, dx, key):
     c.rect(1, base + 2, 24, 4, "paper")
     c.sprite(1, base, HULL, {"#": "wood", ".": "plank"})
     return f'<g transform="translate({x} {water - 38})"><g class="y">{c.paths(theme)}</g></g>'
+
+
+SMALL_HULL = art("""
+##..............##
+##################
+#................#
+##################
+_################_
+__##############__
+""")
+CRATE = art("""
+#####
+#...#
+#.#.#
+#...#
+#####
+""")
+MOST = 9  # crates that fit on the deck
+FLAGS = [art("""
+###_
+####
+##__
+"""), art("""
+_###
+####
+__##
+""")]
+
+
+def freight(theme, crates, title):
+    """A small boat with a crate for each pull request that was merged. The newest one is blue."""
+    c, crates = Canvas(24, 24), min(crates, MOST)
+    for n in range(crates):
+        layer, row = divmod(n, 3)
+        x = 5 + 4 * row + 2 * (3 - min(3, crates - 3 * layer))
+        c.sprite(x, 10 - 4 * layer, CRATE, {"#": "chestline", ".": "foam" if n == crates - 1 else "chest"})
+    c.rect(19, 0, 1, 15, "wood")
+    c.sprite(3, 14, SMALL_HULL, {"#": "wood", ".": "plank"})
+    body = c.paths(theme)
+    for key, rows in zip("ab", FLAGS):
+        flag = Canvas(24, 24)
+        flag.sprite(20, 1, rows, {"#": "foam"})
+        body += f'<g class="{key}">{flag.paths(theme)}</g>'
+    return f'<g class="y">{body}</g>{waves(theme, 19, 24)}', CSS, 24, 24, title
 
 
 SWAY = (0, 0, 1, 2, 2, 2, 1, 0)
