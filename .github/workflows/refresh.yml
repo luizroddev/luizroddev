@@ -1,0 +1,32 @@
+name: refresh
+
+on:
+  schedule:
+    - cron: "23 6 * * 1"
+  workflow_dispatch:
+  push: # the commit below uses GITHUB_TOKEN, which does not start this again
+    branches: [main]
+    paths: ["src/**", "data/profile.json", "data/README.md.tpl"]
+
+permissions:
+  contents: write
+
+concurrency: refresh
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: python3 src/build.py --refresh
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PYTHONDONTWRITEBYTECODE: 1
+      - name: Commit if anything changed
+        run: |
+          git add -A assets data/stats.json README.md
+          git diff --cached --quiet && exit 0
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "chore: refresh profile"
+          git push

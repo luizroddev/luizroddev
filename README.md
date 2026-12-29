@@ -1,41 +1,25 @@
-# Bem-vindo(a) a minha página do GitHub, meu nome é Luiz.
-### Permita-me contar um pouco sobre mim:
- - Eu desenvolvo usando as mais variadas linguagens e plataformas para entregar a melhor, mais moderna e intuitiva experiência para as pessoas.
- - Minha trajetória começou em meados de 2012 quando criei minhas primeiras aplicações em Java, desde lá venho me atualizando e criando novos sistemas e aplicativos nas mais diversas e modernas tecnologias que existem hoje.
- - Você pode ver um pouco do meu trabalho em [meu portfólio](https://luizrod.com).
+<!-- Written by src/build.py. The words are in data/README.md.tpl and the projects in data/profile.json. -->
 
-<h3> :rocket: &nbsp;Habilidades: </h3>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/sea-dark.svg"><img alt="A dolphin swims under a small boat. &lt;luiz&gt; I build mobile apps in Flutter + Swift &lt;luiz&gt; and tools that show why they break" src="./assets/sea-light.svg" width="840"></picture>
 
-**Linguagens e Dados**
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/status-dark.svg"><img alt="Ten hearts and an experience bar at level 14: one level per year since 2012." src="./assets/status-light.svg" width="840"></picture>
 
-  ![Swift](https://img.shields.io/badge/-Swift-333333?style=flat&logo=swift)
-  ![JavaScript](https://img.shields.io/badge/-JavaScript-333333?style=flat&logo=javascript)
-  ![Typescript](https://img.shields.io/badge/-Typescript-333333?style=flat&logo=typescript)
-  ![HTML5](https://img.shields.io/badge/-HTML5-333333?style=flat&logo=HTML5)
-  ![CSS](https://img.shields.io/badge/-CSS-333333?style=flat&logo=CSS3&logoColor=1572B6)
-  ![React](https://img.shields.io/badge/-React-333333?style=flat&logo=react)
-  ![Next.JS](https://img.shields.io/badge/-Next.JS-333333?style=flat&logo=next.js)
-  ![MySQL](https://img.shields.io/badge/-MySQL-333333?style=flat&logo=mysql)
-  ![MongoDB](https://img.shields.io/badge/-MongoDB-333333?style=flat&logo=mongodb)
+<a href="https://github.com/luizroddev/otel_flutter_bridge"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icon-bridge-dark.svg"><img alt="" src="./assets/icon-bridge-light.svg" align="left" width="72"></picture><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/title-otel-flutter-bridge-1-dark.svg"><img alt="otel_" src="./assets/title-otel-flutter-bridge-1-light.svg" width="93"></picture><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/title-otel-flutter-bridge-2-dark.svg"><img alt="flutter_" src="./assets/title-otel-flutter-bridge-2-light.svg" width="153"></picture><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/title-otel-flutter-bridge-3-dark.svg"><img alt="bridge" src="./assets/title-otel-flutter-bridge-3-light.svg" width="120"></picture></a><br>
+Follows a tap from Dart into Swift and on to your server, all in one trace. Tokens, emails and document numbers are scrubbed before anything leaves the phone.
+<br clear="left">
 
-**Ferramentas de Desenvolvimento**
+<a href="https://github.com/luizroddev/otel-journey-dashboard"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icon-journey-dark.svg"><img alt="" src="./assets/icon-journey-light.svg" align="left" width="72"></picture><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/title-otel-journey-dashboard-1-dark.svg"><img alt="otel-" src="./assets/title-otel-journey-dashboard-1-light.svg" width="93"></picture><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/title-otel-journey-dashboard-2-dark.svg"><img alt="journey-" src="./assets/title-otel-journey-dashboard-2-light.svg" width="153"></picture><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/title-otel-journey-dashboard-3-dark.svg"><img alt="dashboard" src="./assets/title-otel-journey-dashboard-3-light.svg" width="189"></picture></a><br>
+Shows what someone did in the app, step by step, and where it went wrong. `docker compose up` and it's running.
+<br clear="left">
 
-  ![IntelliJ IDEA](https://img.shields.io/badge/-Intellij%20IDEA-333333?style=flat&logo=intellij-idea&logoColor=007ACC)
-  ![Visual Studio Code](https://img.shields.io/badge/-Visual%20Studio%20Code-333333?style=flat&logo=visual-studio-code&logoColor=007ACC)
-  ![Trello](https://img.shields.io/badge/-Trello-333333?style=flat&logo=trello&logoColor=007ACC)
-  ![Git](https://img.shields.io/badge/-Git-333333?style=flat&logo=git)
-  ![GitHub](https://img.shields.io/badge/-GitHub-333333?style=flat&logo=github)
-  ![Docker](https://img.shields.io/badge/-Docker-333333?style=flat&logo=docker)
-  ![Figma](https://img.shields.io/badge/-Figma-333333?style=flat&logo=figma&logoColor=007ACC)
-  
-**Utilidades**
+<a href="https://puzzles-mini-sudoku-zip.netlify.app"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icon-puzzle-dark.svg"><img alt="" src="./assets/icon-puzzle-light.svg" align="left" width="72"></picture><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/title-mini-sudoku-zip-1-dark.svg"><img alt="Mini " src="./assets/title-mini-sudoku-zip-1-light.svg" width="90"></picture><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/title-mini-sudoku-zip-2-dark.svg"><img alt="Sudoku " src="./assets/title-mini-sudoku-zip-2-light.svg" width="138"></picture><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/title-mini-sudoku-zip-3-dark.svg"><img alt="&amp; " src="./assets/title-mini-sudoku-zip-3-light.svg" width="36"></picture><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/title-mini-sudoku-zip-4-dark.svg"><img alt="Zip" src="./assets/title-mini-sudoku-zip-4-light.svg" width="57"></picture></a><br>
+A new challenge every day. In Zip, one line has to cross every square, with no going back.
+<br clear="left">
 
-  ![Insomnia](https://img.shields.io/badge/-Insomnia-333333?style=flat&logo=insomnia)
-  ![Postman](https://img.shields.io/badge/-Postman-333333?style=flat&logo=postman)
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/year-dark.svg"><img alt="My contributions over the last year as islands made of blocks, one column per week. The highest week has 2,345." src="./assets/year-light.svg" width="840"></picture>
 
+My last year, one column per week. A block is 200 contributions, and the quiet weeks are under water. 99% of the contributions are in private repos, so you'll have to trust the terrain.
 
-<h3> :earth_americas: &nbsp;Onde me encontrar: </h3> 
+Got a mobile bug nobody can explain? [Tell me about it](https://github.com/luizroddev/luizroddev/issues/new).
 
-[![ProtonMail Badge](https://img.shields.io/badge/-eu@luizrod.com-006bed?style=flat-square&logo=Outlook&logoColor=white&link=mailto:eu@luizrod.com)](mailto:eu@luizrod.com)
-[![GitHub Luiz R.]( https://img.shields.io/github/followers/luizroddev?label=follow&style=social)](https://github.com/luizroddev)
-![](https://komarev.com/ghpvc/?username=luizroddev&color=006bed)
+<sub>The year is redrawn every Monday.</sub>

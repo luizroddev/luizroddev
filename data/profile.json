@@ -1,0 +1,11 @@
+{
+  "chat": [
+    "<luiz> I build mobile apps in Flutter + Swift",
+    "<luiz> and tools that show why they break"
+  ],
+  "projects": [
+    {"icon": "bridge", "title": "otel_flutter_bridge", "url": "https://github.com/luizroddev/otel_flutter_bridge", "about": "Follows a tap from Dart into Swift and on to your server, all in one trace. Tokens, emails and document numbers are scrubbed before anything leaves the phone."},
+    {"icon": "journey", "title": "otel-journey-dashboard", "url": "https://github.com/luizroddev/otel-journey-dashboard", "about": "Shows what someone did in the app, step by step, and where it went wrong. `docker compose up` and it's running."},
+    {"icon": "puzzle", "title": "Mini Sudoku & Zip", "url": "https://puzzles-mini-sudoku-zip.netlify.app", "about": "A new challenge every day. In Zip, one line has to cross every square, with no going back."}
+  ]
+}
